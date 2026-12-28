@@ -1,12 +1,10 @@
-import { enableProdMode } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import './styles/variables.css';
+import './styles/global.css';
+import './styles/app.css';
+import { PwnAcademyApp } from './app';
 
-import { AppModule } from './app/app.module';
-import { environment } from './environments/environment';
-
-if (environment.production) {
-  enableProdMode();
+const root = document.getElementById('app');
+if (root) {
+  const app = new PwnAcademyApp(root);
+  void app.mount();
 }
-
-platformBrowserDynamic().bootstrapModule(AppModule)
-  .catch(err => console.error(err));

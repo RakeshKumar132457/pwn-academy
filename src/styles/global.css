@@ -1,0 +1,158 @@
+/* Single-subset Latin variable fonts to preserve exact space glyph widths */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Registered custom properties for tablist scroll-edge fade masks (modern-web-guidance: tabs) */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
+/* Root scroll-state container for auto-hiding compact header on downward scroll (modern-web-guidance: content-first-noise-reduction) */
+html {
+  container-type: scroll-state;
+}
+
+:target {
+  scroll-margin-top: 4.75rem;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--pa-bg);
+  color: var(--pa-text);
+  font-family: var(--pa-font-sans);
+  word-spacing: 0.06em;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Targeted heading balance & reading prose pretty-wrapping (modern-web-guidance: improve-text-layout-and-legibility) */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+.pa-prose p,
+.pa-prose li,
+.pa-prose blockquote,
+.pa-card-desc,
+.pa-lab-brief {
+  text-wrap: pretty;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  word-spacing: inherit;
+  color: inherit;
+}
+
+code,
+pre,
+.pa-input--mono,
+.pa-textarea--mono,
+.pa-select--mono {
+  font-family: var(--pa-font-mono);
+  word-spacing: normal;
+}
+
+:where(a:not(.pa-nav-link, .pa-brand), :not(pre) > code) {
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.pa-skip-link:is(:focus, :focus-visible, :active) {
+  position: fixed;
+  inset-block-start: 0.65rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--pa-radius-sm);
+  background: var(--pa-orange);
+  color: #090b10;
+  font-weight: 800;
+  font-size: 0.84rem;
+  text-decoration: none;
+  outline: 2px solid var(--pa-text);
+  outline-offset: 2px;
+}
+
+/* Modal dialog scroll containment (modern-web-guidance: prevent-page-scroll-under-modal-dialog) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 6, 11, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.pa-dialog {
+  border: 1px solid var(--pa-border-strong);
+  border-radius: var(--pa-radius-lg);
+  background: var(--pa-bg-elevated);
+  color: var(--pa-text);
+  padding: 0;
+  max-width: min(680px, calc(100% - 24px));
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  opacity: 1;
+}
+
+.pa-dialog--wide {
+  max-width: min(980px, calc(100% - 24px));
+}
+
+.pa-dialog[open] {
+  opacity: 1;
+}

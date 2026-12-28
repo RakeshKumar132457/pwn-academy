@@ -1,0 +1,17 @@
+services:
+  pwn-academy:
+    build: .
+    container_name: pwn-academy
+    restart: unless-stopped
+    # Bound strictly to host loopback (127.0.0.1) so training endpoints are never exposed on LAN/WAN
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - ACADEMY_DB_PATH=/data/pwnacademy.sqlite
+    volumes:
+      - pwn_academy_state:/data
+
+volumes:
+  pwn_academy_state:
